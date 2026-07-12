@@ -99,12 +99,12 @@ function Dashboard() {
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-950 transition-colors duration-300">
-      <div className="max-w-5xl mx-auto px-6 py-8">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
 
-        <div className="flex items-center justify-between mb-8">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 sm:mb-8">
           <div>
             <p className="text-sm text-gray-500 dark:text-gray-400">Welcome back</p>
-            <h1 className="text-3xl font-bold text-gray-900 dark:text-white">{user?.username}</h1>
+            <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white">{user?.username}</h1>
           </div>
           <div className="flex items-center gap-3">
             <ThemeToggle />

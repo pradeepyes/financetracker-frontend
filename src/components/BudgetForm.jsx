@@ -13,7 +13,7 @@ function BudgetForm({ onSubmit, currentMonth }) {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="flex gap-3 mb-5">
+    <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 mb-5">
       <input
         type="text"
         placeholder="Category (e.g. Food)"
@@ -33,7 +33,7 @@ function BudgetForm({ onSubmit, currentMonth }) {
       />
       <button
         type="submit"
-        className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-medium transition-colors"
+        className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-medium transition-colors whitespace-nowrap"
       >
         Set Budget
       </button>

@@ -14,9 +14,9 @@ function BudgetList({ budgets, onDelete }) {
             key={b.id}
             className="mb-3 p-4 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800"
           >
-            <div className="flex justify-between mb-2">
+            <div className="flex flex-col sm:flex-row sm:justify-between gap-1 mb-2">
               <strong className="text-gray-900 dark:text-white">{b.category}</strong>
-              <span className={b.overBudget ? 'text-rose-500 font-medium' : 'text-gray-600 dark:text-gray-300'}>
+              <span className={`text-sm ${b.overBudget ? 'text-rose-500 font-medium' : 'text-gray-600 dark:text-gray-300'}`}>
                 ₹{b.spentAmount.toFixed(2)} / ₹{b.limitAmount.toFixed(2)}
                 {b.overBudget && ' ⚠️ Over Budget!'}
               </span>
