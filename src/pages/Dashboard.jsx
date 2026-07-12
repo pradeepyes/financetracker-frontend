@@ -12,7 +12,8 @@ import BudgetForm from '../components/BudgetForm';
 import BudgetList from '../components/BudgetList';
 import SummaryCard from '../components/SummaryCard';
 import ThemeToggle from '../components/ThemeToggle';
-
+import { Download } from 'lucide-react';
+import { exportTransactionsToCsv } from '../utils/exportCsv';
 function Dashboard() {
   const { user, logout } = useAuth();
   const [transactions, setTransactions] = useState([]);
@@ -152,9 +153,24 @@ function Dashboard() {
         <BudgetForm onSubmit={handleAddBudget} currentMonth={currentMonth} />
         <BudgetList budgets={budgets} onDelete={handleDeleteBudget} />
 
-        <h2 className="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-4">
-          Transactions
-        </h2>
+        <div className="flex items-center justify-between mt-8 mb-4">
+          <h2 className="text-xl font-bold text-gray-900 dark:text-white">
+            Transactions
+          </h2>
+          <motion.button
+            whileHover={{ scale: 1.03 }}
+            whileTap={{ scale: 0.97 }}
+            onClick={() => {
+              const monthTransactions = transactions.filter((t) => t.date.startsWith(currentMonth));
+              exportTransactionsToCsv(monthTransactions, currentMonth);
+              toast.success('Report downloaded');
+            }}
+            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium transition-colors"
+          >
+            <Download size={16} />
+            Export CSV
+          </motion.button>
+        </div>
 
         <TransactionForm
           onSubmit={handleAddOrUpdate}
